@@ -5,6 +5,7 @@ import Header from './components/Header';
 
 // Hub Pages (Domain Overviews & Gallery)
 import Home from './pages/Home';
+import EngineeringEvidence from './pages/EngineeringEvidence';
 import AiGuardrails from './pages/AiGuardrails';
 import CoreInfrastructure from './pages/CoreInfrastructure';
 import PlatformFinops from './pages/PlatformFinops';
@@ -47,6 +48,7 @@ function App() {
           <Routes>
             {/* Hub Routes */}
             <Route path="/" element={<Home />} />
+            <Route path="/engineering-evidence" element={<EngineeringEvidence />} />
             <Route path="/projects/:id" element={<ProjectDetail />} />
             <Route path="/ai-guardrails" element={<AiGuardrails />} />
             <Route path="/core-infra" element={<CoreInfrastructure />} />
