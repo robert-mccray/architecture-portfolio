@@ -16,6 +16,6 @@ npm run dev
 
 Project records are maintained in `src/data/projects.ts`. Verify repository visibility and the accuracy of project descriptions before adding public links. New or updated project IDs should remain stable.
 
-The existing Cloudflare build uses Vite and publishes `dist/`. Configure the hosting project's SPA fallback to serve `index.html` for direct navigation to client-side routes.
+Cloudflare Workers uses `wrangler.jsonc` to publish Vite's `dist/` assets and provide SPA fallback for direct navigation to project URLs. In the Cloudflare Workers Builds dashboard, use Node 22, build command `npm run build`, production deploy command `npx wrangler deploy`, and preview deploy command `npx wrangler versions upload`. For an authenticated manual deploy, run `npx wrangler deploy`. Do not commit account credentials.
 
 [Live portfolio](https://architecture-portfolio.mccrayrobert26.workers.dev/)
