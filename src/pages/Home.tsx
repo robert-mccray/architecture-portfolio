@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import ResumeMenu from '../components/ResumeMenu';
 import { Link } from 'react-router-dom';
 import { projects } from '../data/projects';
 import type { Project } from '../data/projects';
@@ -39,7 +40,7 @@ export default function Home() {
         <p className="eyebrow"><span className="signal-dot"/> ROBERT MCCRAY · ENGINEERING PORTFOLIO</p>
         <h1>Systems engineered<br className="desktop-break"/> <em>for what matters.</em></h1>
         <p className="hero-description">Cloud architecture, data engineering, AI systems and full-stack products. I turn complex requirements into secure, thoughtful software — from infrastructure to interface.</p>
-        <div className="hero-actions"><a className="button button-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a className="button button-secondary" href="/resume.pdf" target="_blank" rel="noreferrer">View résumé ↗</a></div>
+        <div className="hero-actions"><a className="button button-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a><ResumeMenu className="hero-resume" label="Download résumé" /></div>
         <div className="hero-links"><a href="https://github.com/robert-mccray" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/robert-mccray-467613195" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="mailto:mccrayrobert26@gmail.com">Email ↗</a></div>
       </div>
       <div className="domain-console" data-color={domain.color}>
