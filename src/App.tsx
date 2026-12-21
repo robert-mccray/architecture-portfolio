@@ -1,4 +1,6 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import ProjectDetail from './pages/ProjectDetail';
 import Header from './components/Header';
 
 // Hub Pages (Domain Overviews & Gallery)
@@ -24,15 +26,28 @@ import FinopsRouter from './pages/case-studies/FinopsRouter';
 import IdentityMesh from './pages/case-studies/IdentityMesh';
 import QuantTrading from './pages/case-studies/QuantTrading';
 
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) target.scrollIntoView();
+    } else window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+}
+
 function App() {
   return (
     <Router>
       <div className="min-h-screen flex flex-col">
+        <ScrollManager />
         <Header />
         <main className="flex-grow">
           <Routes>
             {/* Hub Routes */}
             <Route path="/" element={<Home />} />
+            <Route path="/projects/:id" element={<ProjectDetail />} />
             <Route path="/ai-guardrails" element={<AiGuardrails />} />
             <Route path="/core-infra" element={<CoreInfrastructure />} />
             <Route path="/platform-finops" element={<PlatformFinops />} />
@@ -52,11 +67,10 @@ function App() {
             <Route path="/case-studies/finops-router" element={<FinopsRouter />} />
             <Route path="/case-studies/identity-mesh" element={<IdentityMesh />} />
             <Route path="/case-studies/quant-trading" element={<QuantTrading />} />
+            <Route path="*" element={<div className="portfolio-wrap detail-page"><h1>Page not found.</h1><Link to="/" className="button button-primary">Return home</Link></div>} />
           </Routes>
         </main>
-        <footer className="bg-navy-800 border-t border-navy-700 py-8 text-center text-sm text-slate-500 mt-20">
-          <p>© {new Date().getFullYear()} Robert McCray. Principal Cloud Architect.</p>
-        </footer>
+        <footer className="portfolio-footer"><div className="portfolio-wrap footer-inner"><span>© {new Date().getFullYear()} Robert McCray · Cloud, data, AI & full-stack engineering</span><div className="footer-links"><a href="https://github.com/robert-mccray" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/robert-mccray-467613195" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="mailto:mccrayrobert26@gmail.com">Email ↗</a></div></div></footer>
       </div>
     </Router>
   );

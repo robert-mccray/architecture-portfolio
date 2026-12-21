@@ -1,17 +1,21 @@
-# 🏛️ Enterprise Architecture & Systems Gallery
+# Robert McCray — Engineering Portfolio
 
-A macro view of governed topologies, data flows, and security meshes for highly regulated environments. 
+A React + TypeScript portfolio covering cloud/platform engineering, data and healthcare systems, AI orchestration, and full-stack products.
 
-![Portfolio Preview](./portfolio-preview.png)
+- **Project index:** searchable, filterable catalog with individual engineering summaries.
+- **Architecture gallery:** preserves original diagrams and existing case-study URLs.
+- **Evidence:** project types distinguish applications, prototypes, and reference designs. Private repository source and sensitive configuration are not included.
 
-### 🎯 The Purpose
-This repository houses the frontend architecture for my interactive systems gallery. It is designed to bridge the gap between high-level executive business requirements and deep technical execution. It showcases production-ready patterns for multi-tenant data isolation, Shift-Left FinOps, and Zero-Trust egress governance.
+## Development
 
-### 🛠️ Tech Stack & Architecture
-* **Framework:** React + Vite (TypeScript)
-* **Styling:** Tailwind CSS for rapid, scalable UI component design.
-* **Routing:** React Router DOM for seamless client-side navigation.
-* **Deployment (Edge CI/CD):** Fully automated deployment pipeline via Cloudflare Pages, pushing the compiled assets to the edge for global, low-latency access.
+```sh
+npm ci
+npm run build
+npm run dev
+```
 
-### 🔗 Live Environment
-**[View the Live Architecture Gallery here](https://architecture-portfolio.mccrayrobert26.workers.dev)**
+Project records are maintained in `src/data/projects.ts`. Verify repository visibility and the accuracy of project descriptions before adding public links. New or updated project IDs should remain stable.
+
+The existing Cloudflare build uses Vite and publishes `dist/`. Configure the hosting project's SPA fallback to serve `index.html` for direct navigation to client-side routes.
+
+[Live portfolio](https://architecture-portfolio.mccrayrobert26.workers.dev/)
