@@ -21,3 +21,6 @@ React/Vite/TypeScript portfolio; public project claims must link to actual verif
 
 ## Verification
 npm ci; npm run lint; npm run build. Check responsive navigation and links in local preview; no unapproved deploy.
+
+## Starting or resuming an agent session
+Use [copyable startup prompts](docs/AGENT-STARTUP-PROMPTS.md) and the [agent startup runbook](docs/runbooks/agent-startup.md). Current issue ownership and approval rules remain authoritative.
